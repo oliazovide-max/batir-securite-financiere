@@ -1,0 +1,8 @@
+{
+  "name": "batir-ma-securite-financiere",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@netlify/blobs": "*"
+  }
+}
