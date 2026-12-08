@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Le bon pot ! · Bâtir ma sécurité financière</title>
+<meta name="theme-color" content="#13314f">
+<meta name="description" content="Le bon pot ! Un jeu gratuit pour apprendre la règle budgétaire 50/30/20 : classez chaque dépense dans Besoins, Envies ou Épargne et repérez les arnaques.">
+<link rel="canonical" href="__URL__/jeu.html">
+<link rel="alternate" hreflang="fr-CA" href="__URL__/jeu.html"><link rel="alternate" hreflang="en" href="__URL__/jeu.html?l=en"><link rel="alternate" hreflang="es" href="__URL__/jeu.html?l=es"><link rel="alternate" hreflang="pt" href="__URL__/jeu.html?l=pt"><link rel="alternate" hreflang="ar" href="__URL__/jeu.html?l=ar"><link rel="alternate" hreflang="zh" href="__URL__/jeu.html?l=zh"><link rel="alternate" hreflang="x-default" href="__URL__/jeu.html">
+<meta property="og:title" content="Le bon pot ! Le défi du budget 50/30/20"><meta property="og:image" content="__URL__/jeu-apercu.jpg"><meta property="og:type" content="website">
+<link rel="icon" href="icons/icon-192.png">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--navy:#13314f;--deep:#0b2034;--teal:#1f7a6b;--gold:#f4b942;--red:#e8573f;--sky:#7fa2c4;--bg:#f3f6f9}
+html,body{margin:0;height:100%;font-family:Inter,"Segoe UI",system-ui,-apple-system,Roboto,"Noto Sans","Noto Sans Arabic","Noto Sans CJK SC",sans-serif;color:var(--navy);background:var(--deep);overscroll-behavior:none}
+button{font:inherit;cursor:pointer}
+#app{position:fixed;inset:0;display:flex;flex-direction:column;background:radial-gradient(900px 500px at 80% 0,#1f4a73 0,transparent 60%),linear-gradient(170deg,#13314f,#0b2034);color:#fff;overflow:hidden}
+.top{display:flex;align-items:center;gap:10px;padding:max(10px,env(safe-area-inset-top)) 14px 8px;flex-wrap:wrap}
+.top a.back{color:#cfe0ee;text-decoration:none;font-weight:700;font-size:14px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.08)}
+.top .ttl{font-weight:800;font-size:18px;flex:1;min-width:120px}
+.langs{display:flex;gap:4px;flex-wrap:wrap}
+.langs button{border:0;background:rgba(255,255,255,.08);color:#cfe0ee;border-radius:8px;padding:6px 8px;font-size:12px;font-weight:700}
+.langs button.on{background:var(--gold);color:var(--navy)}
+.hud{display:flex;gap:10px;padding:0 14px 8px;align-items:center;flex-wrap:wrap}
+.chip{background:rgba(255,255,255,.1);border-radius:99px;padding:6px 12px;font-weight:800;font-size:15px;white-space:nowrap}
+.chip b{color:var(--gold)}
+.hearts{letter-spacing:2px;font-size:18px}
+.combo{color:#9fe3cf}
+#field{position:relative;flex:1;min-height:200px}
+.lane{position:absolute;left:50%;top:0;bottom:0;width:min(340px,80vw);transform:translateX(-50%);border-left:2px dashed rgba(255,255,255,.08);border-right:2px dashed rgba(255,255,255,.08)}
+.card{position:absolute;left:50%;top:0;width:min(300px,72vw);transform:translate(-50%,0);background:#fff;color:var(--navy);border-radius:26px;padding:16px 18px 14px;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.35);will-change:transform}
+.card .em{font-size:64px;line-height:1.1;display:block;filter:drop-shadow(0 4px 6px rgba(0,0,0,.15))}
+.card .lb{font-weight:800;font-size:19px;line-height:1.25;margin-top:6px}
+.card .am{font-weight:800;color:var(--teal);font-size:15px;margin-top:4px}
+.card.scam{background:#fff7e6}
+.card .tm{height:6px;border-radius:9px;background:#e7edf2;margin-top:10px;overflow:hidden}
+.card .tm i{display:block;height:100%;background:var(--teal);width:100%}
+.card.ok{animation:ok .45s forwards}.card.bad{animation:bad .5s forwards}
+@keyframes ok{to{opacity:0;transform:translate(-50%,var(--y)) scale(.4)}}
+@keyframes bad{0%,100%{}20%{margin-left:-14px}40%{margin-left:14px}60%{margin-left:-10px}80%{margin-left:10px}100%{opacity:0}}
+.flash{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);font-weight:900;font-size:30px;pointer-events:none;text-shadow:0 4px 16px rgba(0,0,0,.4);animation:fl .9s forwards;white-space:nowrap}
+@keyframes fl{from{opacity:1;transform:translate(-50%,-50%) scale(.8)}to{opacity:0;transform:translate(-50%,-120%) scale(1.15)}}
+.pots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:8px 10px max(12px,env(safe-area-inset-bottom));max-width:760px;width:100%;margin:0 auto}
+.pot{border:0;border-radius:22px;padding:10px 4px 10px;color:#fff;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:inset 0 -5px 0 rgba(0,0,0,.18);transition:transform .12s}
+.pot:active,.pot.hit{transform:scale(.94)}
+.pot svg{width:54px;height:54px}
+.pot .pn{font-weight:900;font-size:16px;line-height:1.1}
+.pot .pp{font-size:12px;font-weight:700;opacity:.9}
+.pot kbd{font:700 11px Inter,sans-serif;background:rgba(0,0,0,.2);border-radius:6px;padding:1px 6px}
+.p0{background:linear-gradient(170deg,#2a9a87,#1f7a6b)}.p1{background:linear-gradient(170deg,#f7c75c,#e0a52c);color:#3a2a05}.p2{background:linear-gradient(170deg,#4f7fb0,#2f5f8f)}.p3{background:linear-gradient(170deg,#ee6f58,#c9452f)}
+.ov{position:absolute;inset:0;display:grid;place-items:center;padding:18px;background:rgba(7,22,37,.72);backdrop-filter:blur(3px);z-index:5;overflow:auto}
+.box{background:#fff;color:var(--navy);border-radius:28px;padding:24px 22px;max-width:560px;width:100%;box-shadow:0 30px 70px rgba(0,0,0,.4);max-height:100%;overflow:auto}
+.box h1{font-size:30px;margin:0 0 6px;line-height:1.1}.box h2{font-size:22px;margin:0 0 8px}
+.box p{margin:8px 0;line-height:1.5;color:#33465a}
+.rules{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:14px 0}
+.rules div{border-radius:16px;padding:10px 12px;color:#fff;font-size:14px;line-height:1.35}
+.rules b{display:block;font-size:16px}
+.go{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:16px;background:var(--gold);color:var(--navy);font-weight:900;font-size:18px;padding:14px 22px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.15);margin-top:8px}
+.go.soft{background:#e7edf2}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.mist{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}
+.mist li{background:#f3f6f9;border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.45;display:flex;gap:10px}
+.mist .e{font-size:28px}
+.stars{font-size:40px;letter-spacing:6px;margin:6px 0}
+.bars{display:grid;gap:6px;margin:10px 0}
+.bars div{display:grid;grid-template-columns:96px 1fr 44px;gap:8px;align-items:center;font-size:13px;font-weight:700}
+.bars span.t{height:12px;background:#e7edf2;border-radius:9px;overflow:hidden}.bars span.t i{display:block;height:100%}
+.hide{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:3px solid #f4b942;outline-offset:2px}
+[dir=rtl] .card .tm i{margin-left:auto}
+@media (max-width:520px){.pot svg{width:40px;height:40px}.pot .pn{font-size:13px}.pot .pp{font-size:10px}.pot kbd{display:none}.card .em{font-size:54px}.card .lb{font-size:17px}.top .ttl{font-size:16px}}
+@media (prefers-reduced-motion:reduce){.card.ok,.card.bad,.flash{animation-duration:.01s}}
+</style></head><body>
+<div id="app">
+ <div class="top"><a class="back" id="back" href="./">←</a><div class="ttl" id="ttl"></div><div class="langs" id="langs"></div></div>
+ <div class="hud"><span class="chip" id="hMonth"></span><span class="chip"><span id="hScoreL"></span> <b id="hScore">0</b></span><span class="chip hearts" id="hHearts"></span><span class="chip combo hide" id="hCombo"></span></div>
+ <div id="field"><div class="lane"></div></div>
+ <div class="sr" id="live" role="status" aria-live="polite"></div>
+ <div class="pots" id="pots"></div>
+ <div class="ov" id="ov"><div class="box" id="box"></div></div>
+</div>
+<script>
+const JAR=c=>`<svg viewBox="0 0 56 56" aria-hidden="true"><rect x="16" y="6" width="24" height="7" rx="3" fill="rgba(255,255,255,.85)"/><path d="M14 16h28c3 0 5 2 5 5v24c0 4-3 7-7 7H16c-4 0-7-3-7-7V21c0-3 2-5 5-5z" fill="rgba(255,255,255,.28)" stroke="#fff" stroke-width="2.5"/><text x="28" y="41" text-anchor="middle" font-size="20">${c}</text></svg>`;
+const POTS=[['n','🏠'],['w','🎉'],['s','🐷'],['x','🚫']];
+/* cartes : [clé, emoji, pot, montant] */
+const CARDS=[
+ ['rent','🏠','n',1150],['groc','🛒','n',480],['elec','💡','n',90],['bus','🚌','n',97],['home','🛡️','n',35],['meds','💊','n',25],['phone','📱','n',40],['minpay','💳','n',60],['daycare','👶','n',200],
+ ['resto','🍔','w',75],['stream','📺','w',18],['show','🎸','w',120],['shoes','👟','w',160],['coffee','☕','w',60],['game','🎮','w',80],['trip','🏖️','w',300],['newphone','📲','w',95],
+ ['tfsa','📈','s',200],['emerg','☂️','s',150],['rrsp','🧾','s',150],['fhsa','🏡','s',250],['resp','🎓','s',50],['extra','💪','s',100],
+ ['gift','🎁','x',0],['crypto','🪙','x',0],['parcel','📦','x',0],['grand','👵','x',0],['lotto','🎰','x',0]];
+const T={
+fr:{dir:'ltr',name:'Le bon pot !',month:'Mois',score:'Points',pots:{n:['Besoins','50 %'],w:['Envies','30 %'],s:['Épargne','20 %'],x:['Arnaque','refuser']},
+ intro:"Votre paie arrive : à vous de la répartir ! Chaque dépense tombe vers les pots. Touchez le bon pot avant la fin du chrono. La règle 50/30/20 : environ 50 % pour les besoins, 30 % pour les envies et 20 % pour l'épargne et le remboursement de dettes. Et attention aux arnaques : refusez-les !",
+ rn:'Ce qui est essentiel : se loger, manger, se déplacer, payer ses obligations.',rw:'Ce qui fait plaisir, mais pourrait attendre.',rs:'Pour votre avenir : épargne, placements, rembourser plus vite.',rx:'Une demande louche ? On refuse, on raccroche, on vérifie.',
+ start:'Commencer',keys:'Clavier : touches 1, 2, 3, 4.',again:'Rejouer',next:'Mois suivant',site:'Retour à la formation',
+ right:'Bien joué !',wrong:'Oups !',late:'Trop tard !',combo:'Combo',endM:'Fin du mois',endG:'Bilan de l’année… en 3 mois !',over:'Plus de cœurs !',
+ good:'bonnes réponses',review:'À retenir',perfect:'Aucune erreur, bravo ! Vous maîtrisez la répartition.',best:'Meilleur score',
+ why:{n:'C’est un besoin',w:'C’est une envie',s:'C’est de l’épargne',x:'C’est une arnaque'},
+ c:{rent:['Loyer','Le logement est un besoin essentiel.'],groc:['Épicerie de la semaine','Se nourrir est un besoin.'],elec:['Facture d’électricité','Une facture essentielle.'],bus:['Laissez-passer d’autobus','Se rendre au travail est un besoin.'],home:['Assurance locataire','Protéger ses biens et sa responsabilité est essentiel.'],meds:['Médicaments prescrits','La santé passe en premier.'],phone:['Forfait cellulaire de base','Un téléphone de base est souvent nécessaire.'],minpay:['Paiement minimum de la carte','Une obligation : ne pas payer nuit à votre crédit.'],daycare:['Frais de garde','Faire garder les enfants pour travailler est un besoin.'],
+  resto:['Souper au restaurant','Agréable, mais c’est une envie.'],stream:['Abonnement de streaming','Un loisir : une envie.'],show:['Billet de spectacle','Un plaisir : une envie.'],shoes:['Espadrilles de marque','Des chaussures de base seraient un besoin; la marque est une envie.'],coffee:['Café acheté chaque matin','Petit plaisir, gros total sur un an.'],game:['Nouveau jeu vidéo','Un loisir : une envie.'],trip:['Voyage dans le Sud','Un beau projet, mais une envie.'],newphone:['Cellulaire dernier modèle','Le modèle de base suffit : le reste est une envie.'],
+  tfsa:['Versement au CELI','De l’épargne qui croît à l’abri de l’impôt.'],emerg:['Fonds d’urgence','L’épargne qui vous protège des imprévus.'],rrsp:['Cotisation au REER','De l’épargne pour la retraite.'],fhsa:['Épargne pour la mise de fonds (CELIAPP)','Épargner pour une première maison.'],resp:['Cotisation au REEE','Épargner pour les études des enfants, avec subvention.'],extra:['Rembourser la carte plus que le minimum','Rembourser une dette plus vite compte dans les 20 %.'],
+  gift:['« L’ARC exige un paiement en cartes-cadeaux »','Aucune agence gouvernementale ne demande de cartes-cadeaux.'],crypto:['« Placement crypto garanti : 30 % par mois »','Un rendement élevé garanti est un signal d’alarme.'],parcel:['Texto : « Payez 2 $ de frais de douane pour votre colis »','Lien frauduleux : ne cliquez pas.'],grand:['« Grand-maman, je suis en prison, envoie de l’argent »','L’arnaque des grands-parents : raccrochez et rappelez un proche.'],lotto:['« Vous avez gagné ! Payez les frais pour recevoir le prix »','On ne paie jamais pour recevoir un prix.']}},
+en:{dir:'ltr',name:'The Right Jar!',month:'Month',score:'Points',pots:{n:['Needs','50%'],w:['Wants','30%'],s:['Savings','20%'],x:['Scam','refuse']},
+ intro:"Payday is here: time to split it up! Each expense drops toward the jars. Tap the right jar before the timer runs out. The 50/30/20 rule: about 50% for needs, 30% for wants and 20% for savings and paying down debt. And watch out for scams: refuse them!",
+ rn:'The essentials: housing, food, getting around, your obligations.',rw:'Nice to have, but it could wait.',rs:'For your future: savings, investments, paying debt faster.',rx:'Something fishy? Refuse, hang up, check.',
+ start:'Start',keys:'Keyboard: keys 1, 2, 3, 4.',again:'Play again',next:'Next month',site:'Back to the course',
+ right:'Nice!',wrong:'Oops!',late:'Too late!',combo:'Combo',endM:'End of the month',endG:'Your year… in 3 months!',over:'Out of hearts!',
+ good:'correct answers',review:'Remember',perfect:'No mistakes, well done! You know how to split a budget.',best:'Best score',
+ why:{n:'It’s a need',w:'It’s a want',s:'It’s savings',x:'It’s a scam'},
+ c:{rent:['Rent','Housing is an essential need.'],groc:['Weekly groceries','Eating is a need.'],elec:['Electricity bill','An essential bill.'],bus:['Bus pass','Getting to work is a need.'],home:['Tenant insurance','Protecting your belongings and liability is essential.'],meds:['Prescription drugs','Health comes first.'],phone:['Basic cell plan','A basic phone is often necessary.'],minpay:['Card minimum payment','An obligation: missing it hurts your credit.'],daycare:['Childcare','Childcare so you can work is a need.'],
+  resto:['Dinner at a restaurant','Enjoyable, but a want.'],stream:['Streaming subscription','Entertainment: a want.'],show:['Concert ticket','A treat: a want.'],shoes:['Brand-name sneakers','Basic shoes are a need; the brand is a want.'],coffee:['Coffee bought every morning','A small treat that adds up over a year.'],game:['New video game','Entertainment: a want.'],trip:['Beach vacation','A great plan, but a want.'],newphone:['Latest smartphone','A basic model is enough: the rest is a want.'],
+  tfsa:['TFSA deposit','Savings that grow tax-free.'],emerg:['Emergency fund','Savings that protect you from surprises.'],rrsp:['RRSP contribution','Saving for retirement.'],fhsa:['Down payment savings (FHSA)','Saving for a first home.'],resp:['RESP contribution','Saving for your children’s education, with a grant.'],extra:['Paying more than the card minimum','Paying debt down faster counts in the 20%.'],
+  gift:['“The CRA demands payment in gift cards”','No government agency asks for gift cards.'],crypto:['“Guaranteed crypto investment: 30% a month”','A guaranteed high return is a red flag.'],parcel:['Text: “Pay $2 in customs fees for your parcel”','Fraudulent link: don’t click.'],grand:['“Grandma, I’m in jail, send money”','The grandparent scam: hang up and call a relative.'],lotto:['“You won! Pay the fees to get your prize”','You never pay to receive a prize.']}},
+es:{dir:'ltr',name:'¡El frasco correcto!',month:'Mes',score:'Puntos',pots:{n:['Necesidades','50 %'],w:['Deseos','30 %'],s:['Ahorro','20 %'],x:['Estafa','rechazar']},
+ intro:"¡Llegó el sueldo: toca repartirlo! Cada gasto cae hacia los frascos. Toca el frasco correcto antes de que se acabe el tiempo. La regla 50/30/20: cerca del 50 % para necesidades, 30 % para deseos y 20 % para ahorro y pago de deudas. ¡Y cuidado con las estafas: recházalas!",
+ rn:'Lo esencial: vivienda, comida, transporte, tus obligaciones.',rw:'Da gusto, pero podría esperar.',rs:'Para tu futuro: ahorro, inversiones, pagar deudas más rápido.',rx:'¿Algo sospechoso? Rechaza, cuelga, verifica.',
+ start:'Empezar',keys:'Teclado: teclas 1, 2, 3, 4.',again:'Jugar otra vez',next:'Mes siguiente',site:'Volver a la formación',
+ right:'¡Bien hecho!',wrong:'¡Uy!',late:'¡Demasiado tarde!',combo:'Combo',endM:'Fin del mes',endG:'Tu año… ¡en 3 meses!',over:'¡Sin corazones!',
+ good:'respuestas correctas',review:'Para recordar',perfect:'¡Ningún error, bravo! Dominas el reparto.',best:'Mejor puntuación',
+ why:{n:'Es una necesidad',w:'Es un deseo',s:'Es ahorro',x:'Es una estafa'},
+ c:{rent:['Alquiler','La vivienda es una necesidad esencial.'],groc:['Compra de la semana','Comer es una necesidad.'],elec:['Factura de electricidad','Una factura esencial.'],bus:['Pase de autobús','Ir al trabajo es una necesidad.'],home:['Seguro de inquilino','Proteger tus bienes y tu responsabilidad es esencial.'],meds:['Medicamentos recetados','La salud es lo primero.'],phone:['Plan de celular básico','Un teléfono básico suele ser necesario.'],minpay:['Pago mínimo de la tarjeta','Una obligación: no pagar daña tu crédito.'],daycare:['Guardería','Cuidar a los niños para poder trabajar es una necesidad.'],
+  resto:['Cena en un restaurante','Agradable, pero es un deseo.'],stream:['Suscripción de streaming','Un pasatiempo: un deseo.'],show:['Entrada de concierto','Un gusto: un deseo.'],shoes:['Tenis de marca','Unos zapatos básicos son una necesidad; la marca es un deseo.'],coffee:['Café comprado cada mañana','Pequeño gusto, gran total en un año.'],game:['Videojuego nuevo','Un pasatiempo: un deseo.'],trip:['Viaje a la playa','Un buen proyecto, pero un deseo.'],newphone:['Celular último modelo','El modelo básico basta: lo demás es un deseo.'],
+  tfsa:['Depósito en el CELI','Ahorro que crece libre de impuestos.'],emerg:['Fondo de emergencia','El ahorro que te protege de imprevistos.'],rrsp:['Aporte al REER','Ahorro para la jubilación.'],fhsa:['Ahorro para el enganche (CELIAPP)','Ahorrar para una primera vivienda.'],resp:['Aporte al REEE','Ahorrar para los estudios de los hijos, con subvención.'],extra:['Pagar la tarjeta más que el mínimo','Pagar una deuda más rápido cuenta en el 20 %.'],
+  gift:['«La agencia tributaria exige pago con tarjetas de regalo»','Ninguna agencia del gobierno pide tarjetas de regalo.'],crypto:['«Inversión cripto garantizada: 30 % al mes»','Un rendimiento alto garantizado es una señal de alarma.'],parcel:['SMS: «Pague 2 $ de aduana por su paquete»','Enlace fraudulento: no haga clic.'],grand:['«Abuela, estoy preso, mándame dinero»','La estafa de los abuelos: cuelga y llama a un familiar.'],lotto:['«¡Ganó! Pague los gastos para recibir el premio»','Nunca se paga para recibir un premio.']}},
+pt:{dir:'ltr',name:'O pote certo!',month:'Mês',score:'Pontos',pots:{n:['Necessidades','50 %'],w:['Desejos','30 %'],s:['Poupança','20 %'],x:['Golpe','recusar']},
+ intro:"O salário chegou: hora de dividir! Cada despesa cai em direção aos potes. Toque no pote certo antes que o tempo acabe. A regra 50/30/20: cerca de 50 % para necessidades, 30 % para desejos e 20 % para poupança e pagamento de dívidas. E cuidado com os golpes: recuse-os!",
+ rn:'O essencial: moradia, comida, transporte, suas obrigações.',rw:'Dá prazer, mas poderia esperar.',rs:'Para o seu futuro: poupança, investimentos, pagar dívidas mais rápido.',rx:'Algo suspeito? Recuse, desligue, verifique.',
+ start:'Começar',keys:'Teclado: teclas 1, 2, 3, 4.',again:'Jogar de novo',next:'Próximo mês',site:'Voltar à formação',
+ right:'Muito bem!',wrong:'Ops!',late:'Tarde demais!',combo:'Combo',endM:'Fim do mês',endG:'Seu ano… em 3 meses!',over:'Sem corações!',
+ good:'respostas certas',review:'Para lembrar',perfect:'Nenhum erro, parabéns! Você domina a divisão.',best:'Melhor pontuação',
+ why:{n:'É uma necessidade',w:'É um desejo',s:'É poupança',x:'É um golpe'},
+ c:{rent:['Aluguel','A moradia é uma necessidade essencial.'],groc:['Compras da semana','Comer é uma necessidade.'],elec:['Conta de luz','Uma conta essencial.'],bus:['Passe de ônibus','Ir ao trabalho é uma necessidade.'],home:['Seguro de inquilino','Proteger seus bens e sua responsabilidade é essencial.'],meds:['Remédios receitados','A saúde vem em primeiro lugar.'],phone:['Plano de celular básico','Um telefone básico costuma ser necessário.'],minpay:['Pagamento mínimo do cartão','Uma obrigação: não pagar prejudica seu crédito.'],daycare:['Creche','Deixar os filhos na creche para trabalhar é uma necessidade.'],
+  resto:['Jantar no restaurante','Agradável, mas é um desejo.'],stream:['Assinatura de streaming','Um lazer: um desejo.'],show:['Ingresso de show','Um prazer: um desejo.'],shoes:['Tênis de marca','Um calçado básico é necessidade; a marca é desejo.'],coffee:['Café comprado toda manhã','Pequeno prazer, grande total em um ano.'],game:['Videogame novo','Um lazer: um desejo.'],trip:['Viagem para a praia','Um belo projeto, mas um desejo.'],newphone:['Celular último modelo','O modelo básico basta: o resto é desejo.'],
+  tfsa:['Depósito no CELI','Poupança que cresce livre de impostos.'],emerg:['Fundo de emergência','A poupança que protege dos imprevistos.'],rrsp:['Contribuição ao REER','Poupança para a aposentadoria.'],fhsa:['Poupança para a entrada (CELIAPP)','Poupar para a primeira casa.'],resp:['Contribuição ao REEE','Poupar para os estudos dos filhos, com subsídio.'],extra:['Pagar o cartão acima do mínimo','Pagar uma dívida mais rápido conta nos 20 %.'],
+  gift:['«A Receita exige pagamento em cartões-presente»','Nenhum órgão do governo pede cartões-presente.'],crypto:['«Investimento cripto garantido: 30 % ao mês»','Um retorno alto garantido é um sinal de alerta.'],parcel:['SMS: «Pague 2 $ de taxa alfandegária pela encomenda»','Link fraudulento: não clique.'],grand:['«Vovó, estou preso, mande dinheiro»','O golpe dos avós: desligue e ligue para um parente.'],lotto:['«Você ganhou! Pague as taxas para receber o prêmio»','Nunca se paga para receber um prêmio.']}},
+ar:{dir:'rtl',name:'الوعاء الصحيح!',month:'الشهر',score:'النقاط',pots:{n:['الحاجات','50٪'],w:['الرغبات','30٪'],s:['الادخار','20٪'],x:['احتيال','ارفض']},
+ intro:"وصل الراتب: حان وقت توزيعه! تسقط كل نفقة نحو الأوعية. المس الوعاء الصحيح قبل انتهاء الوقت. قاعدة 50/30/20: نحو 50٪ للحاجات و30٪ للرغبات و20٪ للادخار وسداد الديون. واحذر الاحتيال: ارفضه!",
+ rn:'الأساسيات: السكن والطعام والتنقل والالتزامات.',rw:'تُسعدك، لكن يمكن أن تنتظر.',rs:'لمستقبلك: ادخار واستثمار وسداد أسرع للديون.',rx:'طلب مريب؟ ارفض، أغلق الخط، تحقّق.',
+ start:'ابدأ',keys:'لوحة المفاتيح: المفاتيح 1 و2 و3 و4.',again:'العب مجددًا',next:'الشهر التالي',site:'العودة إلى الدورة',
+ right:'أحسنت!',wrong:'عفوًا!',late:'فات الأوان!',combo:'سلسلة',endM:'نهاية الشهر',endG:'سنتك… في 3 أشهر!',over:'نفدت القلوب!',
+ good:'إجابات صحيحة',review:'تذكّر',perfect:'لا أخطاء، أحسنت! أنت تتقن التوزيع.',best:'أفضل نتيجة',
+ why:{n:'إنها حاجة',w:'إنها رغبة',s:'إنه ادخار',x:'إنه احتيال'},
+ c:{rent:['الإيجار','السكن حاجة أساسية.'],groc:['مشتريات البقالة الأسبوعية','الطعام حاجة.'],elec:['فاتورة الكهرباء','فاتورة أساسية.'],bus:['اشتراك الحافلة','الذهاب إلى العمل حاجة.'],home:['تأمين المستأجر','حماية ممتلكاتك ومسؤوليتك أمر أساسي.'],meds:['أدوية بوصفة طبية','الصحة أولًا.'],phone:['باقة هاتف أساسية','الهاتف الأساسي ضروري غالبًا.'],minpay:['الحد الأدنى لدفعة البطاقة','التزام: عدم الدفع يضر بسجلك الائتماني.'],daycare:['رسوم الحضانة','رعاية الأطفال لتتمكن من العمل حاجة.'],
+  resto:['عشاء في مطعم','ممتع، لكنه رغبة.'],stream:['اشتراك بث','ترفيه: رغبة.'],show:['تذكرة حفلة','متعة: رغبة.'],shoes:['حذاء رياضي من ماركة','الحذاء البسيط حاجة؛ الماركة رغبة.'],coffee:['قهوة تُشترى كل صباح','متعة صغيرة ومجموع كبير خلال سنة.'],game:['لعبة فيديو جديدة','ترفيه: رغبة.'],trip:['رحلة إلى الشاطئ','مشروع جميل، لكنه رغبة.'],newphone:['أحدث هاتف ذكي','الطراز الأساسي يكفي: الباقي رغبة.'],
+  tfsa:['إيداع في حساب CELI','ادخار ينمو معفى من الضريبة.'],emerg:['صندوق الطوارئ','الادخار الذي يحميك من المفاجآت.'],rrsp:['مساهمة في REER','ادخار للتقاعد.'],fhsa:['ادخار للدفعة الأولى (CELIAPP)','الادخار لشراء أول منزل.'],resp:['مساهمة في REEE','الادخار لتعليم الأطفال مع منحة.'],extra:['سداد البطاقة بأكثر من الحد الأدنى','سداد الدين أسرع يُحسب ضمن الـ20٪.'],
+  gift:['«وكالة الضرائب تطلب الدفع ببطاقات هدايا»','لا تطلب أي جهة حكومية بطاقات هدايا.'],crypto:['«استثمار عملات رقمية مضمون: 30٪ شهريًا»','العائد المرتفع المضمون علامة تحذير.'],parcel:['رسالة: «ادفع 2 $ رسوم جمركية لطردك»','رابط احتيالي: لا تنقر عليه.'],grand:['«يا جدتي، أنا في السجن، أرسلي المال»','احتيال الأجداد: أغلق الخط واتصل بأحد الأقارب.'],lotto:['«لقد ربحت! ادفع الرسوم لتستلم الجائزة»','لا تدفع أبدًا لتستلم جائزة.']}},
+zh:{dir:'ltr',name:'放对罐子！',month:'月份',score:'积分',pots:{n:['必需','50%'],w:['想要','30%'],s:['储蓄','20%'],x:['诈骗','拒绝']},
+ intro:'发工资啦：来分配吧！每笔开销都会落向罐子。在倒计时结束前点对罐子。50/30/20 法则：约 50% 用于必需开支，30% 用于想要的东西，20% 用于储蓄和还债。还要当心诈骗：一律拒绝！',
+ rn:'必不可少的：住房、吃饭、交通、各项义务。',rw:'让人开心，但可以等等。',rs:'为了未来：储蓄、投资、更快还债。',rx:'可疑的要求？拒绝、挂断、核实。',
+ start:'开始',keys:'键盘：按 1、2、3、4。',again:'再玩一次',next:'下个月',site:'返回课程',
+ right:'答对了！',wrong:'哎呀！',late:'太迟了！',combo:'连击',endM:'月底',endG:'你的一年……浓缩在 3 个月里！',over:'爱心用完了！',
+ good:'个正确答案',review:'记住',perfect:'零失误，太棒了！你已掌握预算分配。',best:'最高分',
+ why:{n:'这是必需',w:'这是想要',s:'这是储蓄',x:'这是诈骗'},
+ c:{rent:['房租','住房是基本必需。'],groc:['每周买菜','吃饭是必需。'],elec:['电费账单','必不可少的账单。'],bus:['公交月票','上班通勤是必需。'],home:['租客保险','保护财物和责任是必需的。'],meds:['处方药','健康第一。'],phone:['基础手机套餐','基础手机通常是必需的。'],minpay:['信用卡最低还款','这是义务：不还会损害信用。'],daycare:['托儿费','为了工作送孩子去托儿所是必需。'],
+  resto:['去餐厅吃晚饭','很享受，但属于想要。'],stream:['流媒体订阅','娱乐：想要。'],show:['演唱会门票','享受：想要。'],shoes:['名牌运动鞋','普通鞋是必需，名牌是想要。'],coffee:['每天早上买咖啡','小享受，一年下来是一大笔。'],game:['新电子游戏','娱乐：想要。'],trip:['海滩度假','好计划，但属于想要。'],newphone:['最新款手机','基础款就够了：其余是想要。'],
+  tfsa:['存入免税储蓄账户（CELI）','免税增长的储蓄。'],emerg:['应急基金','保护你应对意外的储蓄。'],rrsp:['注册退休储蓄（REER）供款','为退休储蓄。'],fhsa:['首付储蓄（CELIAPP）','为第一套房储蓄。'],resp:['教育储蓄（REEE）供款','为孩子教育储蓄，还有政府补助。'],extra:['信用卡还款超过最低额','更快还债也算在 20% 里。'],
+  gift:['「税务局要求用礼品卡付款」','政府机构绝不会要求礼品卡。'],crypto:['「保本加密投资：每月 30%」','保证高回报是危险信号。'],parcel:['短信：「请支付 2 元关税领取包裹」','诈骗链接：不要点。'],grand:['「奶奶，我被关起来了，快寄钱」','祖父母诈骗：挂断后打给亲人核实。'],lotto:['「您中奖了！先付手续费才能领奖」','领奖从来不需要先付钱。']}}};
+const LG=[['fr','FR'],['en','EN'],['es','ES'],['pt','PT'],['ar','ع'],['zh','中']];
+const $=s=>document.querySelector(s);
+let st={};try{st=JSON.parse(localStorage.getItem('mfp')||'{}')}catch(e){}
+let lang=new URLSearchParams(location.search).get('l')||st.lang||'fr';if(!T[lang])lang='fr';
+let best=0;try{best=+localStorage.getItem('mfp-jeu')||0}catch(e){}
+const G={m:0,score:0,hearts:5,combo:0,deck:[],i:0,cur:null,t0:0,dur:0,miss:[],ok:0,tot:0,run:false,raf:0};
+const SPEED=[7000,5600,4400],PER=10;
+const fmt$=n=>lang==='en'?'$'+n.toLocaleString('en-CA'):n.toLocaleString(lang==='zh'?'zh-CN':lang+'-CA')+' $';
+function L(){return T[lang]}
+function ui(){const t=L();document.documentElement.lang=lang;document.documentElement.dir=t.dir;document.title=t.name+' · '+({fr:'Bâtir ma sécurité financière'}[lang]||'Bâtir ma sécurité financière');
+ $('#ttl').textContent=t.name;$('#back').textContent=(t.dir==='rtl'?'→ ':'← ')+t.site;$('#back').setAttribute('aria-label',t.site);
+ $('#langs').innerHTML=LG.map(([k,l])=>`<button data-l="${k}" class="${k===lang?'on':''}" lang="${k}">${l}</button>`).join('');
+ $('#pots').innerHTML=POTS.map(([k,e],i)=>`<button class="pot p${i}" data-p="${k}" aria-label="${t.pots[k][0]}">${JAR(e)}<span class="pn">${t.pots[k][0]}</span><span class="pp">${t.pots[k][1]}</span><kbd>${i+1}</kbd></button>`).join('');
+ $('#hScoreL').textContent=t.score;hud()}
+function hud(){const t=L();$('#hMonth').innerHTML=`${t.month} <b>${Math.min(G.m+1,3)}</b>/3`;$('#hScore').textContent=G.score;$('#hHearts').textContent='❤️'.repeat(G.hearts)+'🤍'.repeat(5-G.hearts);
+ const c=$('#hCombo');c.classList.toggle('hide',G.combo<2);c.textContent=`${t.combo} ×${Math.min(3,1+Math.floor(G.combo/2)*.5)}`}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function deal(){const by=k=>shuffle(CARDS.filter(c=>c[2]===k));const d=[...by('n').slice(0,4),...by('w').slice(0,3),...by('s').slice(0,2),...by('x').slice(0,1+(G.m>0?1:0))];return shuffle(d).slice(0,PER)}
+function intro(){const t=L();G.run=false;cancelAnimationFrame(G.raf);$('#field').querySelectorAll('.card').forEach(e=>e.remove());
+ box(`<h1>${t.name}</h1><p>${t.intro}</p><div class="rules">${POTS.map(([k,e],i)=>`<div class="p${i}"><b>${e} ${t.pots[k][0]} · ${t.pots[k][1]}</b>${t['r'+k]}</div>`).join('')}</div><p style="font-size:13px">${t.keys}${best?` · ${t.best} : ${best}`:''}</p><div class="btns"><button class="go" id="bGo">${t.start} ${t.dir==="rtl"?"←":"→"}</button></div>`);$('#bGo').onclick=()=>{G.m=0;G.score=0;G.hearts=5;G.combo=0;G.miss=[];G.ok=0;G.tot=0;month()}}
+function box(h){$('#box').innerHTML=h;$('#ov').classList.remove('hide');const b=$('#box button');b&&b.focus()}
+function month(){$('#ov').classList.add('hide');G.deck=deal();G.i=0;G.mMiss=[];G.mOk=0;hud();setTimeout(next,400)}
+function next(){if(G.hearts<=0)return end(true);if(G.i>=G.deck.length)return endMonth();const c=G.deck[G.i++],t=L(),lb=t.c[c[0]][0];
+ const el=document.createElement('div');el.className='card'+(c[2]==='x'?' scam':'');el.innerHTML=`<span class="em" aria-hidden="true">${c[1]}</span><div class="lb">${lb}</div>${c[3]?`<div class="am">${fmt$(c[3])}</div>`:''}<div class="tm"><i></i></div>`;el.setAttribute('aria-hidden','true');
+ $('#field').appendChild(el);G.cur={c,el};{const lv=document.getElementById('live');if(lv)lv.textContent=lb;}G.t0=performance.now();G.dur=SPEED[G.m];G.run=true;loop()}
+function loop(){if(!G.run||!G.cur)return;const f=$('#field'),el=G.cur.el,p=Math.min(1,(performance.now()-G.t0)/G.dur),maxY=Math.max(0,f.clientHeight-el.offsetHeight-6);
+ el.style.transform=`translate(-50%,${p*maxY}px)`;el.querySelector('.tm i').style.width=(100-p*100)+'%';if(p>=1)return answer(null);G.raf=requestAnimationFrame(loop)}
+function flash(txt,col){const lv=document.getElementById('live');if(lv)lv.textContent=txt;const d=document.createElement('div');d.className='flash';d.style.color=col;d.textContent=txt;$('#field').appendChild(d);setTimeout(()=>d.remove(),900)}
+function answer(pot){if(!G.cur)return;const {c,el}=G.cur,t=L();G.cur=null;G.run=false;cancelAnimationFrame(G.raf);G.tot++;
+ const ok=pot===c[2];
+ if(ok){G.combo++;G.ok++;G.mOk++;const mult=Math.min(3,1+Math.floor(G.combo/2)*.5),left=1-(performance.now()-G.t0)/G.dur;const pts=Math.round((100+left*60)*mult);G.score+=pts;flash(t.right+' +'+pts,'#ffd77a');
+  const pb=document.querySelector(`.pot[data-p="${pot}"]`),fr=$('#field').getBoundingClientRect(),r=pb.getBoundingClientRect(),er=el.getBoundingClientRect();el.style.setProperty('--y',(r.top-fr.top-er.height/3)+'px');el.style.marginLeft=(r.left+r.width/2-(fr.left+fr.width/2))+'px';el.classList.add('ok')}
+ else{G.combo=0;const lost=(c[2]==='x'&&pot&&pot!=='x')?2:1;G.hearts=Math.max(0,G.hearts-lost);flash(pot?t.wrong:t.late,'#ff9d8a');el.classList.add('bad');G.miss.push(c);G.mMiss.push(c);if(navigator.vibrate)navigator.vibrate(80)}
+ if(pot){const pb=document.querySelector(`.pot[data-p="${pot}"]`);pb.classList.add('hit');setTimeout(()=>pb.classList.remove('hit'),150)}
+ hud();setTimeout(()=>{el.remove();next()},ok?450:700)}
+function mistakes(list){const t=L(),seen=new Set();return list.filter(c=>!seen.has(c[0])&&seen.add(c[0])).map(c=>`<li><span class="e">${c[1]}</span><span><b>${t.c[c[0]][0]}</b> — ${t.why[c[2]]}. ${t.c[c[0]][1]}</span></li>`).join('')}
+function endMonth(){const t=L();if(G.m>=2)return end(false);
+ box(`<h2>${t.endM} ${G.m+1}</h2><p><b>${G.mOk}/${G.deck.length}</b> ${t.good} · ${t.score} : <b>${G.score}</b></p>${G.mMiss.length?`<h2 style="font-size:18px;margin-top:14px">${t.review}</h2><ul class="mist">${mistakes(G.mMiss)}</ul>`:`<p>${t.perfect}</p>`}<div class="btns"><button class="go" id="bN">${t.next} ${t.dir==="rtl"?"←":"→"}</button></div>`);
+ $('#bN').onclick=()=>{G.m++;month()}}
+function end(dead){const t=L();if(G.score>best){best=G.score;try{localStorage.setItem('mfp-jeu',best)}catch(e){}}
+ const r=G.tot?G.ok/G.tot:0,stars=dead?1:r>=.95?3:r>=.75?2:1;
+ box(`<h1>${dead?t.over:t.endG}</h1><div class="stars" aria-label="${stars}/3">${'⭐'.repeat(stars)}${'☆'.repeat(3-stars)}</div><p><b>${G.ok}/${G.tot}</b> ${t.good} · ${t.score} : <b>${G.score}</b> · ${t.best} : <b>${best}</b></p>
+ <div class="bars">${[['n',50,'#1f7a6b'],['w',30,'#e0a52c'],['s',20,'#2f5f8f']].map(([k,v,c])=>`<div><span>${t.pots[k][0]}</span><span class="t"><i style="width:${v}%;background:${c}"></i></span><span>${v} %</span></div>`).join('')}</div>
+ ${G.miss.length?`<h2 style="font-size:18px">${t.review}</h2><ul class="mist">${mistakes(G.miss)}</ul>`:`<p>${t.perfect}</p>`}
+ <div class="btns"><button class="go" id="bA">${t.again}</button><a class="go soft" href="./" style="text-decoration:none">${t.site}</a></div>`);$('#bA').onclick=()=>{G.m=0;G.score=0;G.hearts=5;G.combo=0;G.miss=[];G.ok=0;G.tot=0;month()}}
+document.addEventListener('click',e=>{const p=e.target.closest('.pot');if(p&&G.cur)answer(p.dataset.p);const l=e.target.closest('[data-l]');if(l){lang=l.dataset.l;try{st=JSON.parse(localStorage.getItem('mfp')||'{}');st.lang=lang;localStorage.setItem('mfp',JSON.stringify(st))}catch(e){}ui();const was=G.cur||!$('#ov').classList.contains('hide');if(!G.cur)intro();else{G.cur.el.querySelector('.lb').textContent=L().c[G.cur.c[0]][0]}}});
+document.addEventListener('keydown',e=>{const i='1234'.indexOf(e.key);if(i>=0&&G.cur){e.preventDefault();answer(POTS[i][0])}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&G.cur){G.pause=performance.now();G.run=false;cancelAnimationFrame(G.raf)}else if(G.pause&&G.cur){G.t0+=performance.now()-G.pause;G.pause=0;G.run=true;loop()}});
+ui();intro();
+</script></body></html>

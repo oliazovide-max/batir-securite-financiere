@@ -1,0 +1,20 @@
+{
+  "name": "Bâtir ma sécurité financière",
+  "short_name": "Ma sécurité",
+  "description": "Autoformation gratuite en finances personnelles : modules, calculateurs, idées reçues et assistant IA.",
+  "lang": "fr-CA",
+  "id": "./",
+  "start_url": "./?source=app",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#13314f",
+  "theme_color": "#13314f",
+  "categories": ["education", "finance"],
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

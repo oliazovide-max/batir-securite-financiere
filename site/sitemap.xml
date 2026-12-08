@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>__URL__/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="__URL__/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__URL__/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="es" href="__URL__/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="__URL__/?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="__URL__/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="__URL__/?lang=zh"/>
+  </url>
+  <url>
+    <loc>__URL__/?lang=en</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="__URL__/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__URL__/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="es" href="__URL__/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="__URL__/?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="__URL__/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="__URL__/?lang=zh"/>
+  </url>
+  <url>
+    <loc>__URL__/?lang=es</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="__URL__/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__URL__/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="es" href="__URL__/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="__URL__/?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="__URL__/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="__URL__/?lang=zh"/>
+  </url>
+  <url>
+    <loc>__URL__/?lang=pt</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="__URL__/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__URL__/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="es" href="__URL__/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="__URL__/?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="__URL__/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="__URL__/?lang=zh"/>
+  </url>
+  <url>
+    <loc>__URL__/?lang=ar</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="__URL__/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__URL__/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="es" href="__URL__/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="__URL__/?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="__URL__/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="__URL__/?lang=zh"/>
+  </url>
+  <url>
+    <loc>__URL__/?lang=zh</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="__URL__/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__URL__/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="es" href="__URL__/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="__URL__/?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="__URL__/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="__URL__/?lang=zh"/>
+  </url>
+  <url>
+    <loc>__URL__/jeu.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="__URL__/jeu.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__URL__/jeu.html?l=en"/>
+    <xhtml:link rel="alternate" hreflang="es" href="__URL__/jeu.html?l=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="__URL__/jeu.html?l=pt"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="__URL__/jeu.html?l=ar"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="__URL__/jeu.html?l=zh"/>
+  </url>
+  <url>
+    <loc>__URL__/jeu.html?l=en</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="__URL__/jeu.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__URL__/jeu.html?l=en"/>
+    <xhtml:link rel="alternate" hreflang="es" href="__URL__/jeu.html?l=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="__URL__/jeu.html?l=pt"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="__URL__/jeu.html?l=ar"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="__URL__/jeu.html?l=zh"/>
+  </url>
+  <url>
+    <loc>__URL__/jeu.html?l=es</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="__URL__/jeu.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__URL__/jeu.html?l=en"/>
+    <xhtml:link rel="alternate" hreflang="es" href="__URL__/jeu.html?l=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="__URL__/jeu.html?l=pt"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="__URL__/jeu.html?l=ar"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="__URL__/jeu.html?l=zh"/>
+  </url>
+  <url>
+    <loc>__URL__/jeu.html?l=pt</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="__URL__/jeu.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__URL__/jeu.html?l=en"/>
+    <xhtml:link rel="alternate" hreflang="es" href="__URL__/jeu.html?l=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="__URL__/jeu.html?l=pt"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="__URL__/jeu.html?l=ar"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="__URL__/jeu.html?l=zh"/>
+  </url>
+  <url>
+    <loc>__URL__/jeu.html?l=ar</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="__URL__/jeu.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__URL__/jeu.html?l=en"/>
+    <xhtml:link rel="alternate" hreflang="es" href="__URL__/jeu.html?l=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="__URL__/jeu.html?l=pt"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="__URL__/jeu.html?l=ar"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="__URL__/jeu.html?l=zh"/>
+  </url>
+  <url>
+    <loc>__URL__/jeu.html?l=zh</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="__URL__/jeu.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="__URL__/jeu.html?l=en"/>
+    <xhtml:link rel="alternate" hreflang="es" href="__URL__/jeu.html?l=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="__URL__/jeu.html?l=pt"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="__URL__/jeu.html?l=ar"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="__URL__/jeu.html?l=zh"/>
+  </url>
+</urlset>
