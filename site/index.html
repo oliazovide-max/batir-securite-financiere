@@ -238,6 +238,16 @@ footer ul{list-style:none;padding:0;margin:0}footer li{margin:4px 0}
 :focus-visible{outline:3px solid #f4b942;outline-offset:2px}
 @media (max-width:640px){.langs button{min-height:40px;padding:6px 10px}.chip{min-height:40px}footer li a{display:inline-block;padding:7px 0}.crumb{display:inline-block;padding:8px 0}ul.srcs a{display:inline-block;padding:6px 0}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+.ctc{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:start}
+.ctwho{margin-top:22px;line-height:1.6;color:var(--navy)}
+.ctform{display:grid;gap:6px;padding:24px}.ctform label{font-weight:700;font-size:15px;margin-top:8px}
+.ctform input,.ctform textarea{width:100%;border:2px solid #d5dfe8;border-radius:12px;padding:11px 13px;background:#fff;font-size:16px}
+.ctform input:focus,.ctform textarea:focus{border-color:var(--teal);outline:none;box-shadow:0 0 0 3px rgba(28,114,100,.18)}
+.ctform textarea{resize:vertical;min-height:120px}.ctform .btn{justify-self:start;margin-top:8px}
+.ctnote{font-size:13px;color:var(--mute);margin:8px 0 0}.ctres{margin:6px 0 0;font-weight:700;min-height:1.4em}.ctres.ok{color:var(--teal)}.ctres.bad{color:#b4321f}
+.hp{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
+@media (max-width:820px){.ctc{grid-template-columns:1fr}}
 @media print{body *{visibility:hidden}.cert,.cert *{visibility:visible}.cert{display:block!important;position:fixed;inset:0;padding:60px;text-align:center;border:10px double #13314f}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
@@ -252,6 +262,7 @@ footer ul{list-style:none;padding:0;margin:0}footer li{margin:4px 0}
 </div></header>
 <main id="main"></main>
 <footer><div class="wrap cols" id="foot"></div></footer>
+<form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="nom"><input name="courriel" type="email"><textarea name="message"></textarea><input name="langue"></form>
 <style>
 #agBtn{position:fixed;inset-inline-end:18px;bottom:18px;z-index:60;display:none;align-items:center;gap:8px;background:var(--teal);color:#fff;border:0;border-radius:99px;padding:12px 18px;font:600 15px/1.2 inherit;font-family:inherit;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer}
 #agBtn:hover{background:#135246}#agBtn svg{flex:none}
@@ -343,6 +354,7 @@ H:{
  helpP:'Difficultés financières, dettes, impôts ou fraude : des ressources gratuites et confidentielles existent.',lexMore:'Afficher tout le lexique ({n} mots)',exInfo:'{n} questions · environ 10 minutes',exBest:'Meilleur résultat :',
  vl:['Idée clé','À retenir','En pratique'],cap:'{n} · capsule vidéo',goalL:'Mon objectif SMART (enregistré sur cet appareil)',goalP:'Ex. : épargner 50 $ par semaine pendant 12 mois pour un fonds d’urgence de 2 600 $',
  cEmpty:"Entrez vos montants pour voir le résultat.",cClear:"Effacer les données",cEx:"Ex. :",
+ ctK:"Contact",ctT:"Me joindre",ctP:"Une question, une suggestion ou une erreur à signaler sur le site ? Écrivez-moi avec ce formulaire : je vous réponds par courriel.",ctCity:"Québec (Québec), Canada",ctN:"Votre nom",ctE:"Votre courriel",ctM:"Votre message",ctS:"Envoyer le message",ctPriv:"Votre courriel sert uniquement à vous répondre. Ne transmettez aucun numéro de compte ni renseignement financier personnel.",ctOk:"Merci ! Votre message a bien été envoyé.",ctErr:"Désolé, le message n'a pas pu être envoyé. Réessayez plus tard.",ctBad:"Veuillez inscrire votre nom, un courriel valide et un message.",
  myV:"C'est vrai.",myI:"C'est une idée reçue."
 },
 OUT:[
@@ -739,7 +751,7 @@ const pct=n=>new Intl.NumberFormat(P.code+'-CA',{style:'percent',maximumFraction
 /* ---------- en-tête et pied ---------- */
 function chrome(){
   $('#logo').innerHTML=ART.ic('coin');$('#brandT').textContent=H().brand;const sk=document.querySelector('.sr');if(sk)sk.textContent=H().skip;
-  const N=[['top',H().n0],['parcours',H().n1],['modules',H().n2],['calculateurs',H().n3],['jeu',H().n7],['idees',H().n4],['lexique',H().n5],['bilan',H().n6]];
+  const N=[['top',H().n0],['parcours',H().n1],['modules',H().n2],['calculateurs',H().n3],['jeu',H().n7],['idees',H().n4],['lexique',H().n5],['bilan',H().n6],['contact',H().ctK]];
   $('#nav').innerHTML=N.map(([id,t])=>`<a href="#${id}" data-n="${id}">${t}</a>`).join('');
   $('#langs').innerHTML=LANGS.map(([k,t])=>`<button data-lang="${k}" lang="${k}" class="${k===P.code?'on':''}" aria-pressed="${k===P.code}">${t}</button>`).join('');$('#langs').setAttribute('aria-label',H().lang);
   $('#foot').innerHTML=`<div><h4>${H().f1}</h4><p>${H().disc}</p></div>
@@ -772,7 +784,18 @@ function home(){
 <section class="band alt" id="lexique"><div class="wrap"><p class="kick">${H().n5}</p><h2 class="st">${H().lexT}</h2><p class="sd">${H().lexS}</p>
  <div class="lxbar"><input type="search" id="lxQ" placeholder="${H().lexSearch}" aria-label="${H().lexSearch}"></div><div class="lxbar" id="lxC"></div><div class="grid g3" id="lxBox"></div><div style="text-align:center;margin-top:18px"><button class="btn soft" id="lxMore" hidden></button></div></div></section>
 <section class="band" id="bilan"><div class="wrap"><p class="kick">${H().n6}</p><h2 class="st">${H().exT}</h2><p class="sd">${H().exS}</p><div id="exBox"></div>
- <div class="help" style="margin-top:44px">${ART.ic('bulb')}<div><h3>${H().f3}</h3><p style="margin:0;color:#dff3ee">${H().helpP}</p><ul>${P.HELP.map(r=>`<li><a href="${r[1]}" target="_blank" rel="noopener">${r[0]}</a></li>`).join('')}</ul></div></div></div></section>`;
+ <div class="help" style="margin-top:44px">${ART.ic('bulb')}<div><h3>${H().f3}</h3><p style="margin:0;color:#dff3ee">${H().helpP}</p><ul>${P.HELP.map(r=>`<li><a href="${r[1]}" target="_blank" rel="noopener">${r[0]}</a></li>`).join('')}</ul></div></div></div></section>
+<section class="band" id="contact"><div class="wrap ctc"><div><p class="kick">${H().ctK}</p><h2 class="st">${H().ctT}</h2><p class="sd">${H().ctP}</p>
+ <p class="ctwho"><b>Yesifa Azovide</b><br>${H().ctCity}</p></div>
+ <form class="card ctform" id="ctF" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+  <input type="hidden" name="form-name" value="contact"><p class="hp" aria-hidden="true"><label>Ne pas remplir <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+  <label for="ctN">${H().ctN}</label><input id="ctN" name="nom" autocomplete="name" required maxlength="120">
+  <label for="ctE">${H().ctE}</label><input id="ctE" name="courriel" type="email" autocomplete="email" required maxlength="200">
+  <label for="ctM">${H().ctM}</label><textarea id="ctM" name="message" rows="5" required maxlength="4000"></textarea>
+  <input type="hidden" name="langue" value="${P.code}">
+  <p class="ctnote">${H().ctPriv}</p>
+  <button class="btn gold" type="submit">${H().ctS}</button><p class="ctres" id="ctR" role="status" aria-live="polite"></p>
+ </form></div></section>`;
 }
 const CIC={cmp:'pct',bud:'wallet',net:'scale',card:'card',mort:'house',emg:'umbrella',vie:'shield',tvd:'chart'};
 
@@ -880,8 +903,13 @@ function route(){const h=decodeURIComponent(location.hash.slice(1));const isMod=
   if(!homeOn){$('#main').innerHTML=home();homeOn=true;progress();myths();lexicon();exam();showCalc(curCalc);bindHome();document.title=H().brand+' · '+H().h2;document.dispatchEvent(new Event('mfp:home'))}
   const t=h&&document.getElementById(h);if(t){setTimeout(()=>t.scrollIntoView(),30);[450,1100].forEach(d=>setTimeout(()=>{if(Math.abs(t.getBoundingClientRect().top)>80)t.scrollIntoView()},d))}else window.scrollTo(0,0);navOn(h||'top')}
 function navOn(id){$$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.n===id))}
-function bindHome(){$$('.ctabs button').forEach(b=>b.onclick=()=>showCalc(b.dataset.c));$('#myMore').onclick=()=>{myN+=6;myths()};$('#lxQ').oninput=lexicon;$('#lxMore').onclick=()=>{lxAll=true;lexicon()};$('#lxC').onclick=e=>{const c=e.target.closest('.chip');if(c){lxCat=c.dataset.k;lexicon()}};
-  const ids=['parcours','modules','calculateurs','jeu','idees','lexique','bilan'];const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)navOn(e.target.id)}),{rootMargin:'-45% 0px -50% 0px'});ids.forEach(i=>{const el=document.getElementById(i);if(el)io.observe(el)})}
+function bindContact(){const f=$('#ctF');if(!f)return;f.onsubmit=async e=>{e.preventDefault();const r=$('#ctR');
+ if(!f.nom.value.trim()||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.courriel.value.trim())||f.message.value.trim().length<5){r.className='ctres bad';r.textContent=H().ctBad;return}
+ const b=f.querySelector('button[type=submit]');b.disabled=true;r.className='ctres';r.textContent='…';
+ try{const res=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});if(!res.ok)throw 0;f.reset();r.className='ctres ok';r.textContent=H().ctOk}
+ catch(_){r.className='ctres bad';r.textContent=H().ctErr}b.disabled=false}}
+function bindHome(){bindContact();$$('.ctabs button').forEach(b=>b.onclick=()=>showCalc(b.dataset.c));$('#myMore').onclick=()=>{myN+=6;myths()};$('#lxQ').oninput=lexicon;$('#lxMore').onclick=()=>{lxAll=true;lexicon()};$('#lxC').onclick=e=>{const c=e.target.closest('.chip');if(c){lxCat=c.dataset.k;lexicon()}};
+  const ids=['parcours','modules','calculateurs','jeu','idees','lexique','bilan','contact'];const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)navOn(e.target.id)}),{rootMargin:'-45% 0px -50% 0px'});ids.forEach(i=>{const el=document.getElementById(i);if(el)io.observe(el)})}
 const LANGS=[['fr','Français'],['en','English'],['es','Español'],['pt','Português'],['ar','العربية'],['zh','中文']];
 const loadPack=lg=>new Promise((res,rej)=>{if(PACKS[lg])return res(PACKS[lg]);const sc=document.createElement('script');sc.src='lang-'+lg+'.js';sc.onload=()=>{PACKS[lg]=window['PK_'+lg];PACKS[lg]?res(PACKS[lg]):rej()};sc.onerror=rej;document.head.appendChild(sc)});
 function seoLang(){const H0=P.H,base=(document.getElementById('canon')||{}).href||'';document.title=H0.brand+' · '+H0.h2;const d=document.querySelector('meta[name=description]'),t=(H0.intro||'');if(d)d.setAttribute('content',t.length>158?t.slice(0,155).replace(/\s\S*$/,'')+'…':t);
