@@ -354,7 +354,7 @@ H:{
  helpP:'Difficultés financières, dettes, impôts ou fraude : des ressources gratuites et confidentielles existent.',lexMore:'Afficher tout le lexique ({n} mots)',exInfo:'{n} questions · environ 10 minutes',exBest:'Meilleur résultat :',
  vl:['Idée clé','À retenir','En pratique'],cap:'{n} · capsule vidéo',goalL:'Mon objectif SMART (enregistré sur cet appareil)',goalP:'Ex. : épargner 50 $ par semaine pendant 12 mois pour un fonds d’urgence de 2 600 $',
  cEmpty:"Entrez vos montants pour voir le résultat.",cClear:"Effacer les données",cEx:"Ex. :",
- ctK:"Contact",ctT:"Me joindre",ctP:"Une question, une suggestion ou une erreur à signaler sur le site ? Écrivez-moi avec ce formulaire : je vous réponds par courriel.",ctCity:"Québec (Québec), Canada",ctN:"Votre nom",ctE:"Votre courriel",ctM:"Votre message",ctS:"Envoyer le message",ctPriv:"Votre courriel sert uniquement à vous répondre. Ne transmettez aucun numéro de compte ni renseignement financier personnel.",ctOk:"Merci ! Votre message a bien été envoyé.",ctErr:"Désolé, le message n'a pas pu être envoyé. Réessayez plus tard.",ctBad:"Veuillez inscrire votre nom, un courriel valide et un message.",
+ ctK:"Contact",ctT:"Me joindre",ctP:"Une question, une suggestion ou une erreur à signaler sur le site ? Écrivez-moi avec ce formulaire : je vous réponds par courriel.",ctRole:"Conseillère en sécurité financière",ctCity:"Québec (Québec), Canada",ctN:"Votre nom",ctE:"Votre courriel",ctM:"Votre message",ctS:"Envoyer le message",ctPriv:"Votre courriel sert uniquement à vous répondre. Ne transmettez aucun numéro de compte ni renseignement financier personnel.",ctOk:"Merci ! Votre message a bien été envoyé.",ctErr:"Désolé, le message n'a pas pu être envoyé. Réessayez plus tard.",ctBad:"Veuillez inscrire votre nom, un courriel valide et un message.",
  myV:"C'est vrai.",myI:"C'est une idée reçue."
 },
 OUT:[
@@ -786,7 +786,7 @@ function home(){
 <section class="band" id="bilan"><div class="wrap"><p class="kick">${H().n6}</p><h2 class="st">${H().exT}</h2><p class="sd">${H().exS}</p><div id="exBox"></div>
  <div class="help" style="margin-top:44px">${ART.ic('bulb')}<div><h3>${H().f3}</h3><p style="margin:0;color:#dff3ee">${H().helpP}</p><ul>${P.HELP.map(r=>`<li><a href="${r[1]}" target="_blank" rel="noopener">${r[0]}</a></li>`).join('')}</ul></div></div></div></section>
 <section class="band" id="contact"><div class="wrap ctc"><div><p class="kick">${H().ctK}</p><h2 class="st">${H().ctT}</h2><p class="sd">${H().ctP}</p>
- <p class="ctwho"><b>Yesifa Azovide</b><br>${H().ctCity}</p></div>
+ <p class="ctwho"><b>Delali Sakou</b><br>${H().ctRole}<br>${H().ctCity}</p></div>
  <form class="card ctform" id="ctF" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
   <input type="hidden" name="form-name" value="contact"><p class="hp" aria-hidden="true"><label>Ne pas remplir <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
   <label for="ctN">${H().ctN}</label><input id="ctN" name="nom" autocomplete="name" required maxlength="120">
